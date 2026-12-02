@@ -3,7 +3,7 @@ title: "レッスン 2 - 星評価の追加で小さな成果を得る"
 description: "GitHub Copilot app で最初のエージェントセッションを開始し、ゲームカードに小さな変更を加えて、最初の pull request としてマージします。"
 authors:
   - geektrainer
-lastUpdated: 2026-07-09
+lastUpdated: 2026-10-22
 ---
 
 前のレッスンでは、ワークスペースを確認し、クイックチャットを使いました。ここでは、**エージェントセッション**を開始し、プロジェクトに最初の変更を加えます。変更は小規模なものにします。ゲームのデータにはすでに星評価が含まれていますが、ホームページのゲームカードにはまだ表示されていません。エージェントに表示を依頼し、変更をレビューして、最初の pull request としてマージします。
@@ -31,12 +31,12 @@ Tailspin Toys の各ゲームには星評価を設定でき、ゲーム詳細ペ
 新しいセッションを開始し、プロジェクトの調査と機能の実装に取りかかります。[前のレッスン][prior-lesson]では、GitHub リポジトリからプロジェクトを追加しました。そのリポジトリ用の新しいセッションを作成し、変更を依頼します。
 
 1. GitHub Copilot app に戻ります。アプリを閉じている場合は開きます。
-2. **Projects** の横にある **+** を選択します。
+2. サイドバー上部の **+** を選択してセッションを開始します。
 3. リポジトリとして `tailspin-toys` を選択します。
 4. プロンプトボックスの下で **new working tree** と **Interactive** モードを選択します。次のプロンプトを使って変更を依頼します。
 
     ```plaintext
-    Show each game's starRating out of 5 in the game cards on the list page. If the rating is null, show "No rating yet". Keep the card layout as it is, add tests, and run the relevant checks.
+    リストページの各ゲームカードに starRating を 5 段階で表示してください。評価が null の場合は "No rating yet" と表示してください。カードのレイアウトはそのままにし、テストを追加して、関連するチェックを実行してください。
     ```
 
 5. <kbd>Enter</kbd> を押して、プロンプトを Copilot に送信します。
@@ -47,11 +47,11 @@ Copilot app は、最初にプロジェクトの分離されたコピーであ�
 
 AI が生成したすべての変更は、どれほど小さくてもマージ前にレビューする必要があります。Copilot app 内で変更を確認します。
 
-1. アプリの右上隅にある **Toggle review panel** を選択します。Copilot が行った未処理の変更がすべて表示される差分画面が開きます。
+1. アプリの右上隅にある **Toggle review panel** を選択します。開いたパネルで **Changes** を選ぶと、変更されたファイルとその差分が表示されます。
 
     ![Create PR の右側にある Toggle review panel ボタンを矢印で示した GitHub Copilot app の上部ツールバー](../../../_images/app-2-review-panel.png)
 
-2. ゲームの詳細表示に使用される中心的なファイル `GameCard.astro` にコードが追加されていることを確認します。次のような小さなブロックが追加されているはずです。評価がある場合は表示し、`starRating` が `null` の場合は "No rating yet" を表示します。
+2. ゲームカードを表示する中心的なファイル `GameCard.astro` に、評価がある場合は表示し、`starRating` が `null` の場合は "No rating yet" を表示する、次のようなコードが追加されていることを確認します。
 
    ```astro
    {game.starRating !== null ? (
@@ -80,7 +80,7 @@ AI が生成したすべての変更は、どれほど小さくてもマージ�
 1. 次のプロンプトを使い、アプリを起動してブラウザーキャンバスでページを開くよう Copilot に依頼します。
 
     ```plaintext
-    Start the app and open it in the browser canvas.
+    アプリを起動し、ブラウザーキャンバスで開いてください。
     ```
 
 2. しばらくするとアプリが起動し、Copilot app 内にブラウザーウィンドウが開きます。
@@ -88,7 +88,7 @@ AI が生成したすべての変更は、どれほど小さくてもマージ�
 4. 確認が終わったら、次のプロンプトを使い、このセッションで起動した開発サーバーを停止するよう Copilot に依頼します。
 
     ```plaintext
-    Stop the dev server and close the browser canvas.
+    開発サーバーを停止し、ブラウザーキャンバスを閉じてください。
     ```
 
 ## 最初の pull request を作成してマージする
@@ -97,10 +97,11 @@ AI が生成したすべての変更は、どれほど小さくてもマージ�
 
 1. 右上隅にある **Create PR** を選択します。
 2. 求められた場合は **Sign in with your browser** を選択し、画面の指示に従って認証します。
-3. Copilot が PR の作成を開始します。
-4. チャットのすぐ上にある **PR** バブルを選択し、レビューペインで PR を開いて pull request を確認します。必要に応じて、ここで PR をレビューできます。
-5. 準備ができたら **Ready to merge** を選択します。
-6. 新しいダイアログウィンドウで **Merge pull request** を選択し、pull request をマージします。
+3. PR を作成する前に関連する Issue が必要だとリポジトリポリシーにより Copilot が説明した場合は、その手順に従うことを確認します。
+4. Copilot が PR の作成を開始します。
+5. チャットのすぐ上にある **PR** バブルを選択し、レビューペインで PR を開いて内容を確認します。
+6. 準備ができたら **Ready to merge** を選択します。
+7. 新しいダイアログウィンドウで **Merge pull request** を選択し、PR をマージします。
 
 ## まとめと次のステップ
 
